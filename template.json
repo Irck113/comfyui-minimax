@@ -8,8 +8,7 @@
         "MiniMax H3"
       ],
       "extra_models": [
-        "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
-        "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors"
+        "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors"
       ]
     },
     "download_minimax_image": {
@@ -51,7 +50,6 @@
       ],
       "profiles": {
         "int8": {
-          "fl2va": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
           "ref2va": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
           "text_encoder": "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
         },
