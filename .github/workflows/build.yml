@@ -50,3 +50,6 @@ jobs:
           tags: |
             ghcr.io/irck113/comfyui-minimax-longvideo:slim
             ghcr.io/irck113/comfyui-minimax-longvideo:${{ github.sha }}
+# Rebuilt 2026-12-04: re-points :slim at the final slim tree (the first
+# push raced with the workflow-deletion fix and :slim briefly pointed
+# at the intermediate commit).
