@@ -11,6 +11,7 @@ on:
     paths:
       - Dockerfile
       - src/**
+      - template.json
       - workflows/**
       - catalog.json
       - .github/workflows/build.yml
