@@ -1061,6 +1061,67 @@
           "value": "res_multistep"
         }
       ]
+    },
+    {
+      "id": "minimax-h3-refpacks-obvpm-timeline",
+      "file": "workflows/MiniMax H3/Long Video/MiniMax H3 - RefPacks OBVPM Timeline.json",
+      "title": "MiniMax H3 long film · RefPacks OBVPM Timeline",
+      "description": "One long, continuous MiniMax H3 film with consistent characters, places and voices: RefPacks carry the references inside the OBVPM timeline, clips extend from the last frame and the whole film upscales at the end.",
+      "model": "MiniMax H3",
+      "output": "Video",
+      "tags": [
+        "MiniMax H3",
+        "long-video",
+        "reference-to-video",
+        "timeline",
+        "refpacks",
+        "audio",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-05T00:42:09Z",
+      "notes": [
+        "Workflow only, from TheBeast-Spec/minimax-h3-refpacks-obvpm-comfyui (commit 385e039, 2026-12-02); the custom nodes are baked into this image (RefPacks, MiniMax-H3-RefPacks, OBVPM, OBVPM Timeline, MiniMax-H3-Turbo, latent upscaler).",
+        "Make at least one RefPack first (group 0): the workflow cannot run until a pack exists, because every Pack slot starts empty. Packs save to models/refpacks/.",
+        "Both engine presets default to lightx2v (8 steps with the lightx2v turbo LoRA); switch both presets to vanilla to run without it.",
+        "The cleaned graph was checked node for node against the original by its author but has not been run as a fresh generation after cleaning, and it was built on ComfyUI 0.47.0 while this image's base is 0.45.0.",
+        "Add your own reference pictures; the example packs and prompts were removed."
+      ],
+      "difficulty": "Advanced",
+      "inputs": [
+        "Image",
+        "Video",
+        "Audio",
+        "Text"
+      ],
+      "outputs": [
+        "Video",
+        "Audio"
+      ],
+      "body": "Make one long, continuous AI film in ComfyUI with MiniMax H3 and keep the same characters, places and voices in every clip. BExplains RefPacks show their reference pictures to the text encoder, the way the native Reference-to-Video node does, and the OBVPM timeline holds the clips: review a clip, keep it with Add to timeline, then Extend new for the next scene, each carrying motion from the last one. When the film is done, upscale the whole timeline.\n\n**Great for:**\n- Long films with the same face, outfit, location and voice in every scene\n- Dialogue scenes that keep their timing across extensions\n- Drafting at 0.7 megapixels and upscaling the finished film at the end\n\n### How it works\n1. Make at least one RefPack first (group 0): two photos of the subject, a name, Save character.\n2. Pick your packs in group 1, write the scene in group 2 and run.\n3. Keep the clip, Extend new for the next scene, and upscale the timeline in group 5.",
+      "settings": [
+        {
+          "label": "Default size",
+          "value": "0.7 megapixels"
+        },
+        {
+          "label": "Engine preset",
+          "value": [
+            "lightx2v",
+            "vanilla",
+            "larryvrh",
+            "taomate 3 steps"
+          ]
+        },
+        {
+          "label": "Steps (lightx2v)",
+          "value": "8"
+        },
+        {
+          "label": "Sampler",
+          "value": "res_multistep"
+        }
+      ]
     }
   ]
 }

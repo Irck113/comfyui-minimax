@@ -20,7 +20,11 @@
 # shared start.sh; it is not duplicated here.
 
 TEMPLATE_DIR=/comfyui-minimax
-TEMPLATE_URL=https://github.com/Hearmeman24/comfyui-minimax.git
+# Fork's own repo, NOT Hearmeman's: at boot this script re-syncs the
+# template repo (fetch + hard reset to origin/master), so if it pointed
+# at Hearmeman24 it would wipe this fork's workflows (Long Video,
+# RefPacks OBVPM Timeline) and replace them with upstream's on every pod.
+TEMPLATE_URL=https://github.com/Irck113/comfyui-minimax.git
 TEMPLATE_BRANCH=master    # minimax's default branch is master, not main
 RUNTIME_DIR=/comfyui-runtime
 RUNTIME_URL=https://github.com/Hearmeman24/comfyui-runtime.git

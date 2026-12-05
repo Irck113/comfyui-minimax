@@ -93,6 +93,37 @@ RUN for repo in \
         fi; \
     done
 
+# RefPacks + OBVPM timeline (TheBeast-Spec workflow "MiniMax H3 - RefPacks
+# OBVPM Timeline"): long continuous films with consistent characters,
+# places and voices. BExplains RefPacks (1.2.0) + MiniMax-H3-RefPacks
+# (1.1.2) carry the references; chanon's OBVPM (0.2.17) + OBVPM Timeline
+# (0.1.4) hold the clips on a timeline with extend/upscale; larryvrh's
+# MiniMax-H3-Turbo (1.2.3) supplies the MiniMaxH3TurboLoRA node and the
+# "larryvrh" engine preset; LBH-123-AI's latent upscaler supplies the
+# MinimaxH3LatentUpscaler3D node for the final upscale. Only the two
+# RefPacks repos have a requirements.txt (safetensors>=0.4.3, already in
+# the base); none of the six has an install.py. KJNodes, rgthree-comfy
+# and ComfyUI-Spectrum-MiniMax-H3 are already in the loop above and are
+# not duplicated here.
+RUN for repo in \
+    https://github.com/BExplains/ComfyUI-RefPacks.git \
+    https://github.com/BExplains/ComfyUI-MiniMax-H3-RefPacks.git \
+    https://github.com/chanon/comfyui-obvpm.git \
+    https://github.com/chanon/comfyui-obvpm-timeline.git \
+    https://github.com/larryvrh/ComfyUI-MiniMax-H3-Turbo.git \
+    https://github.com/LBH-123-AI/Comfyui_Minimax_h3_latent_Upscaler.git; \
+    do \
+        cd /ComfyUI/custom_nodes; \
+        repo_dir=$(basename "$repo" .git); \
+        git clone "$repo"; \
+        if [ -f "/ComfyUI/custom_nodes/$repo_dir/requirements.txt" ]; then \
+            pip install -r "/ComfyUI/custom_nodes/$repo_dir/requirements.txt"; \
+        fi; \
+        if [ -f "/ComfyUI/custom_nodes/$repo_dir/install.py" ]; then \
+            python "/ComfyUI/custom_nodes/$repo_dir/install.py"; \
+        fi; \
+    done
+
 # Force GPU onnxruntime. A node requirements file can pull in plain
 # `onnxruntime` (CPU), which shadows the GPU install because both provide the
 # same `onnxruntime` module and last install wins. This reassert therefore
