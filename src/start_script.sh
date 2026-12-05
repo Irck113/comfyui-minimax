@@ -25,7 +25,7 @@ TEMPLATE_DIR=/comfyui-minimax
 # at Hearmeman24 it would wipe this fork's workflows (Long Video,
 # RefPacks OBVPM Timeline) and replace them with upstream's on every pod.
 TEMPLATE_URL=https://github.com/Irck113/comfyui-minimax.git
-TEMPLATE_BRANCH=master    # minimax's default branch is master, not main
+TEMPLATE_BRANCH=long-video-slim    # minimax's default branch is master, not main
 RUNTIME_DIR=/comfyui-runtime
 RUNTIME_URL=https://github.com/Hearmeman24/comfyui-runtime.git
 

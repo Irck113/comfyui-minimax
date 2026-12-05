@@ -1,12 +1,13 @@
 name: Build and publish image
 
-# Builds the template image (Dockerfile) and publishes it to GHCR as
-# ghcr.io/irck113/comfyui-minimax-longvideo:latest (+ a sha tag).
+# Builds the SLIM template image (Dockerfile) and publishes it to GHCR as
+# ghcr.io/irck113/comfyui-minimax-longvideo:slim (+ a sha tag).
+# NEVER latest: that tag belongs to the full image built from master.
 # No secrets are baked in: HF_TOKEN / API keys are supplied at RunPod
 # deploy time, never in this file or in the image.
 on:
   push:
-    branches: [master]
+    branches: [long-video-slim]
     paths:
       - Dockerfile
       - src/**
@@ -47,5 +48,5 @@ jobs:
           build-args:
             BASE_IMAGE=${{ steps.pins.outputs.base_image }}
           tags: |
-            ghcr.io/irck113/comfyui-minimax-longvideo:latest
+            ghcr.io/irck113/comfyui-minimax-longvideo:slim
             ghcr.io/irck113/comfyui-minimax-longvideo:${{ github.sha }}
