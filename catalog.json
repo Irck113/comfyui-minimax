@@ -939,6 +939,128 @@
           "value": "simple"
         }
       ]
+    },
+    {
+      "id": "minimax-h3-long-video-ref-prompt-builder",
+      "file": "workflows/MiniMax H3/Long Video/H3 Long Video - Ref Prompt Builder.json",
+      "title": "MiniMax H3 long video · Ref Prompt Builder",
+      "description": "Long MiniMax H3 videos from one description: AI writes the six Ref2VA prompt sections and segments continue picture and sound across joins.",
+      "model": "MiniMax H3",
+      "output": "Video",
+      "tags": [
+        "MiniMax H3",
+        "long-video",
+        "reference-to-video",
+        "auto-prompt",
+        "audio",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-04T20:25:13Z",
+      "notes": [
+        "Requires the H3 Long Video custom nodes (baked into this image).",
+        "Videos longer than one segment need H3 Prompt API connected (any OpenAI-compatible API or a local LLM); single-segment videos run without it.",
+        "Add your own reference pictures and API key; the example API key is empty.",
+        "save_latents is on by default: each segment's latent and MP4 are saved under output/h3_long_video and are never deleted automatically."
+      ],
+      "difficulty": "Advanced",
+      "inputs": [
+        "Image",
+        "Video",
+        "Audio",
+        "Text"
+      ],
+      "outputs": [
+        "Video",
+        "Audio"
+      ],
+      "body": "Generate MiniMax H3 videos of any length from one description. The Ref Prompt Builder turns a plain description into the six Ref2VA prompt sections, reference pictures stay attached across every segment, and H3 Long Video samples the video segment by segment, continuing the previous segment's picture and sound, then joins everything at 24 fps in one run.\n\n**Great for:**\n- Consistent characters across a 30-second (or longer) video\n- Dialogue and story beats that keep their timing across segments\n- Long AI influencer or cartoon scenes with sound\n\n### How it works\n1. Add reference pictures of your character and write a plain description.\n2. Click AI to H3 prompt (needs H3 Prompt API) or write the six sections yourself.\n3. Set total_seconds to the video length and run. Connect H3 Prompt API for multi-segment videos.",
+      "settings": [
+        {
+          "label": "GPU",
+          "value": [
+            "H100",
+            "H200",
+            "RTX PRO 6000",
+            "RTX 5090"
+          ]
+        },
+        {
+          "label": "Total seconds",
+          "value": "30"
+        },
+        {
+          "label": "Segment seconds",
+          "value": "15"
+        },
+        {
+          "label": "Steps",
+          "value": "8"
+        },
+        {
+          "label": "Sampler",
+          "value": "res_multistep"
+        }
+      ]
+    },
+    {
+      "id": "minimax-h3-long-video-simple",
+      "file": "workflows/MiniMax H3/Long Video/H3 Long Video - Simple.json",
+      "title": "MiniMax H3 long video · Simple",
+      "description": "One prompt, any length: MiniMax H3 videos of 30 seconds or more in a single run, with picture and sound continuing across segments.",
+      "model": "MiniMax H3",
+      "output": "Video",
+      "tags": [
+        "MiniMax H3",
+        "long-video",
+        "text-to-video",
+        "audio",
+        "ComfyUI"
+      ],
+      "status": "published",
+      "publishedAt": "2026-12-04T20:25:13Z",
+      "notes": [
+        "Derived from the official H3 Long Video - Ref Prompt Builder graph (same nodes, minus the Builder; prompt as a plain text widget). The official Civitai v1.1 Simple file needs a logged-in Civitai download and can replace this file as-is.",
+        "Requires the H3 Long Video custom nodes (baked into this image).",
+        "Videos longer than one segment need H3 Prompt API connected (any OpenAI-compatible API or a local LLM); single-segment videos run without it.",
+        "save_latents is on by default: each segment's latent and MP4 are saved under output/h3_long_video and are never deleted automatically."
+      ],
+      "difficulty": "Beginner",
+      "inputs": [
+        "Text"
+      ],
+      "outputs": [
+        "Video",
+        "Audio"
+      ],
+      "body": "The simplest long-video workflow for MiniMax H3: write one prompt with whole-video time ranges, set total_seconds, and the video is sampled in segments that continue each other's picture and sound, then joined at 24 fps.\n\n**Great for:**\n- A first 30-second MiniMax H3 video without reference pictures\n- Story clips with dialogue timed across the whole video\n\n### How it works\n1. Write the prompt with time ranges for the whole video.\n2. Connect H3 Prompt API (DeepSeek, or a local LLM) for videos longer than one segment.\n3. Set total_seconds and run.",
+      "settings": [
+        {
+          "label": "GPU",
+          "value": [
+            "H100",
+            "H200",
+            "RTX PRO 6000",
+            "RTX 5090"
+          ]
+        },
+        {
+          "label": "Total seconds",
+          "value": "30"
+        },
+        {
+          "label": "Segment seconds",
+          "value": "15"
+        },
+        {
+          "label": "Steps",
+          "value": "8"
+        },
+        {
+          "label": "Sampler",
+          "value": "res_multistep"
+        }
+      ]
     }
   ]
 }

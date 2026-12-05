@@ -49,6 +49,15 @@ FROM ${BASE_IMAGE}
 # argument on outer_sample; the base's v0.32.0 pin satisfies that floor.
 # Output is approximate by design, so it is off unless a graph adds the node.
 #
+# H3 Long Video (ooizj, fork of NikoDemon80's H3 Motion Context) is the
+# long-video pack: one prompt + total duration, sampled in segments that
+# continue the previous segment's picture and sound latents. It ships the
+# "H3 Long Video" and "H3 Ref Prompt Builder" nodes used by the workflows
+# under workflows/MiniMax H3/Long Video/. It has no requirements.txt and no
+# install.py (pyproject.toml only), so the clone loop below installs nothing
+# extra for it. It registers the same node ids as the original H3 Motion
+# Context, which is NOT in this image, so there is nothing to uninstall.
+#
 # Cache-buster, on MiniMaxRefPack only. The four third-party packs do not
 # version-gate a model release, which is why this image shipped without one.
 # MiniMaxRefPack is different: it is ours, it is under active development, and
@@ -70,7 +79,8 @@ RUN for repo in \
     https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git \
     https://github.com/gabe-init/ComfyUI-Openrouter_node.git \
     https://github.com/xmarre/ComfyUI-Spectrum-MiniMax-H3.git \
-    https://github.com/Hearmeman24/ComfyUI-MiniMaxRefPack.git; \
+    https://github.com/Hearmeman24/ComfyUI-MiniMaxRefPack.git \
+    https://github.com/ooizj/ComfyUI-H3-Long-Video.git; \
     do \
         cd /ComfyUI/custom_nodes; \
         repo_dir=$(basename "$repo" .git); \
